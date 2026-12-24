@@ -15,7 +15,7 @@ function wohne(o,S,E){
  const satz=TAX[o.land]??5,mk=o.makler??S.makler,san=o.sanierung||0,wahl=kfwWahl(o,E,S),i=S.zins/1200,zt=(S.zins+S.tilgung)/1200;
  const kern=(p,w)=>{const gst=p*satz/100,mak=p*mk/100,not=p*S.notar/100,nk=gst+mak+not,ges=p+nk+san,ek=E.ek!=null?Math.min(E.ek,ges):p*S.anz/100+nk+san,kredit=ges-ek;
   const kfw=w?kfwKredit(Math.min(w.max,kredit,w.nr===124?kredit:p),w):null,bank=kredit-(kfw?.betrag||0),zi=bank*i,ti=bank*S.tilgung/1200;return{gst,mak,not,nk,ges,ek,kredit,kfw,bank,zi,ti,bankrate:zi+ti,rate:zi+ti+(kfw?.rate||0)}};
- const c=kern(o.preis,wahl),{bank,rate}=c,schaetz=(o.flaeche||0)*(E.nkqm+S.inst/12),hg=o.art!=='haus'&&(o.hausgeld||0)>schaetz,neben=o.neben??(hg?o.hausgeld:schaetz);
+ const c=kern(o.preis,wahl),{bank,rate}=c,schaetz=(o.flaeche||0)*E.nkqm,hg=o.art!=='haus'&&(o.hausgeld||0)>schaetz,neben=o.neben??(hg?o.hausgeld:schaetz);
  const rest=(bank<=0?0:Math.max(0,i>0?bank*(1+i)**120-c.bankrate*((1+i)**120-1)/i:bank-c.bankrate*120))+(c.kfw?.rest||0);
  let jahre=bank<=0?0:S.tilgung<=0?null:i>0?Math.log(1+S.zins/S.tilgung)/Math.log(1+i)/12:100/S.tilgung;if(jahre!=null&&c.kfw?.betrag>0)jahre=Math.max(jahre,wahl.lz);
  let max=null,quote=null;if(E.netto>0){quote=rate/E.netto*100;const ziel=E.netto*E.quote/100;if(zt>0&&(E.ek!=null||S.anz<100)){let a=0,b=1e7;for(let n=0;n<60;n++){const m=(a+b)/2;kern(m,wahl).rate<=ziel?a=m:b=m}max=a}}
