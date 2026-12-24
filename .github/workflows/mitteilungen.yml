@@ -5,15 +5,30 @@ on:
   workflow_dispatch:
   issues:
     types: [opened]
-permissions:
-  contents: read
-  issues: write
-concurrency: mitteilungen
+  push:
+    branches: [main]
+    paths: ['scripts/melden.mjs', '.github/workflows/mitteilungen.yml']
+permissions: {}
 jobs:
+  # Läufe durch ein Issue dürfen den Stand nicht speichern, deshalb starten sie nur den eigentlichen Lauf
+  starten:
+    if: github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.issue.title == 'Immo-Suche'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run mitteilungen.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
   melden:
-    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && github.event.issue.title == 'Immo-Suche')
+    if: github.event_name != 'issues'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency: mitteilungen
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
