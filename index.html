@@ -1,50 +1,61 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><title>Immo Finder</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Immo Finder"><meta name="theme-color" content="#00a862">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Immo Finder"><meta name="theme-color" content="#0b4a35">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';connect-src 'self' https://www.somantic.net;img-src 'self'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef7f1);--mut:light-dark(#4d5a53,#a5b8ad);--mist:light-dark(#eafaf2,#10231a);--line:light-dark(#c4d6cc,#2b4437);--g:light-dark(#007a48,#3fd993);--red:light-dark(#b3261e,#ff8d84);--band:light-dark(#00a862,#0a5a38);--bink:light-dark(#0b0b10,#fff)}
+:root{color-scheme:light dark;--bg:light-dark(#eef4ef,#08130e);--card:light-dark(#fff,#12211a);--ink:light-dark(#10211a,#eef7f1);--mut:light-dark(#50625a,#a3b7ac);--mist:light-dark(#e2f3e9,#1a3327);--line:light-dark(#d5e0d9,#294035);--g:light-dark(#007a48,#45db98);--red:light-dark(#b3261e,#ff8d84);--act:light-dark(#0c5a3a,#45db98);--actt:light-dark(#fff,#06170f);--gold:#ffd166;--sh:light-dark(0 2px 10px #10211a14,none);--rund:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.1}h2{font-size:22px}h3{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
-.pad{padding:18px max(18px,env(safe-area-inset-left));max-width:760px;margin:auto}
-header{background:var(--band);color:var(--bink);padding-top:env(safe-area-inset-top)}
-input,select,button{font:inherit;color:inherit;border-radius:10px;min-height:46px}
-input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 11px;margin-top:4px}
-button{border:1px solid currentColor;background:none;padding:8px 16px;cursor:pointer}.pri{background:var(--ink);color:var(--bg);width:100%;font-weight:600}
-button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-label{font-size:14px}select{display:block;height:48px;appearance:none;-webkit-appearance:none;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-repeat:no-repeat}input{height:48px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.w{grid-column:1/-1}
-.small{font-size:14px;color:var(--mut)}header .small{color:inherit}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.chips button{flex:none;border-radius:23px;font-size:15px}
-.card{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
-.r{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.r>:last-child{white-space:nowrap}.big{font-size:22px;font-weight:700}
-.pos{color:var(--g)}.neg{color:var(--red)}.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px;margin:0 6px 6px 0}.tag.soft{background:var(--mist);color:var(--ink)}
-nav{position:fixed;inset:auto 0 0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:2}nav button{flex:1;border:0;font-size:15px}nav button[aria-current=page]{background:var(--mist);font-weight:700;color:var(--g)}
-#detail{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:3;padding-bottom:env(safe-area-inset-bottom)}
-#detail .top{position:sticky;top:0;background:var(--bg);padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;border-bottom:1px solid var(--line)}
-.sum .r{padding:8px 0;border-bottom:1px solid var(--line)}.sum .t{font-weight:700}.block{margin-top:24px}.hero{background:var(--mist);border-radius:14px;padding:18px;margin:16px 0}.hero b{display:block;font-size:44px;line-height:1.1}
-a.btn{display:block;text-align:center;border-radius:10px;padding:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}ol{padding-left:22px;margin:10px 0}li{margin:6px 0}a{color:var(--g)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,.big,.hero b{font-family:var(--rund)}h1{font-size:34px;line-height:1.05;font-weight:800}h2{font-size:21px;font-weight:700}h3{font-size:17px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.pad{padding:18px max(16px,env(safe-area-inset-left));max-width:760px;margin:auto}
+header{position:relative;background:linear-gradient(#0b4a35,#1f7f5a);color:#fff;padding-top:env(safe-area-inset-top);height:calc(250px + env(safe-area-inset-top));overflow:hidden}header p{margin-top:6px;color:#d9f2e5}header svg{position:absolute;left:50%;bottom:0;width:max(100%,480px);height:150px;transform:translateX(-50%)}header .pad{position:relative;z-index:1}
+#v-suche>.pad{position:relative;margin-top:-26px;padding-top:0;z-index:1}
+.box,.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);border:1px solid light-dark(transparent,var(--line))}.box{padding:16px}
+input,select,button{font:inherit;color:inherit;border-radius:13px;min-height:46px}
+input,select{width:100%;height:48px;background-color:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 12px;margin-top:4px}
+select{display:block;appearance:none;-webkit-appearance:none;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-repeat:no-repeat}
+button{border:0;background:var(--mist);padding:8px 16px;cursor:pointer;font-weight:600}.pri,a.btn{background:var(--act);color:var(--actt);width:100%;font-weight:700;min-height:52px}
+button:active{opacity:.75}button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+label{font-size:14px;color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.w{grid-column:1/-1}
+.small{font-size:14px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chips button{flex:none;border-radius:23px;font-size:15px;min-height:44px}.chips button[aria-pressed=true]{background:var(--act);color:var(--actt)}
+#kurz{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:14px 16px;background:var(--card);border-radius:20px;box-shadow:var(--sh);border:1px solid light-dark(transparent,var(--line));min-height:66px}#kurz b{display:block;font-family:var(--rund);font-size:18px;overflow-wrap:anywhere}#kurz>span:last-child{flex:none;color:var(--g)}
+.card{display:block;width:100%;text-align:left;padding:16px;margin-top:14px;font-weight:400}
+.kopf{display:flex;gap:12px;align-items:flex-start}.kopf>svg{flex:none;width:46px;height:46px}.kopf>div{flex:1}
+.r{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.r>:last-child{white-space:nowrap;text-align:right}.big{font-size:25px;font-weight:700;letter-spacing:-.01em}
+.pos{color:var(--g)}.neg{color:var(--red)}.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--gold);color:#10211a;border-radius:8px;padding:2px 9px;margin:0 6px 7px 0}.tag.soft{background:var(--mist);color:var(--ink)}
+.bal{margin-top:14px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:7px 10px;align-items:center;font-size:14px;color:var(--mut)}.bal i{display:block;height:9px;border-radius:5px;background:var(--g)}.bal i.k{background:light-dark(#9db3a7,#5d7b6c)}.bal span:nth-child(3n){text-align:right;color:var(--ink)}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:7px 10px calc(5px + env(safe-area-inset-bottom));z-index:2}nav button{flex:1;background:none;font-size:13px;color:var(--mut);display:grid;justify-items:center;gap:2px;padding:4px}nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav button[aria-current=page]{color:var(--g);font-weight:700}
+#detail{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:3;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#detail .top{position:sticky;top:0;z-index:1;background:var(--bg);padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+.sum .r{padding:10px 0;border-bottom:1px solid var(--line)}.sum .r:last-child{border:0;padding-bottom:0}.sum h2{margin-bottom:6px}.sum .t{font-weight:700;font-size:17px}.block{margin-top:16px}
+.hero{background:linear-gradient(#0b4a35,#176a4b);color:#fff;border-radius:22px;padding:20px;margin:16px 0}.hero b{display:block;font-size:50px;line-height:1.1;font-weight:800}.hero .pos{color:#7ff0b9}.hero .neg{color:#ffb3ab}.hero .small{color:#d9f2e5}.hero .bal,.hero .bal span:nth-child(3n){color:#fff}.hero .bal i{background:#7ff0b9}.hero .bal i.k{background:var(--gold)}
+a.btn{display:grid;place-items:center;text-align:center;border-radius:13px;text-decoration:none}ol{padding-left:22px;margin:10px 0}li{margin:6px 0}a{color:var(--g)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<main id="v-suche"><header><div class="pad"><h1>Immo Finder</h1>
-<form id="f" class="grid" style="margin-top:16px"><label>Bundesland<select id="land"></select></label><label>Stadt<input id="stadt" placeholder="Alle Städte" autocomplete="off" enterkeyhint="search"></label>
+<main id="v-suche"><header><div class="pad"><h1>Immo Finder</h1><p>Finde Immobilien, die sich rechnen.</p></div><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="398" cy="34" r="20" fill="#ffd166"/><path d="M0 96C70 66 130 84 200 74S340 52 480 80V150H0Z" fill="#2c9068"/>
+<g fill="#0d5239"><path d="M18 60h46v90H18zM330 42h52v108h-52zM206 52h40v98h-40z"/></g><g fill="#ffd166"><path d="M27 70h9v10h-9zM46 88h9v10h-9zM341 54h10v11h-10zM361 74h10v11h-10zM216 64h8v10h-8zM230 64h8v10h-8z"/></g>
+<path d="M78 76 116 46l38 30v74H78z" fill="#f4efe3"/><path d="M116 46l38 30v74h-38z" fill="#ddd4c0"/><path d="M68 80 116 41l48 39-6 7-42-34-42 34z" fill="#d9603f"/><path d="M90 86h15v16H90zM126 86h15v16h-15z" fill="#2b6f8f"/>
+<path d="M254 82l34-26 34 26v68h-68z" fill="#fff"/><path d="M288 56l34 26v68h-34z" fill="#dfe6e1"/><path d="M245 86l43-34 43 34-6 7-37-29-37 29z" fill="#23423a"/><path d="M264 92h14v15h-14zM298 92h14v15h-14z" fill="#ffd166"/>
+<path d="M396 88h66v62h-66z" fill="#f2c9a5"/><path d="M430 88h32v62h-32z" fill="#dcae86"/><path d="M388 90l14-26h54l14 26z" fill="#a8432b"/><path d="M405 98h14v13h-14zM439 98h14v13h-14z" fill="#24556b"/>
+<g fill="#0a3f2c"><circle cx="182" cy="90" r="17"/><path d="M179 90h6v50h-6z"/><circle cx="6" cy="94" r="16"/><circle cx="478" cy="98" r="13"/></g></svg></header>
+<div class="pad"><button id="kurz" type="button" aria-label="Suche ändern" hidden></button><form id="f" class="grid box"><label>Bundesland<select id="land"></select></label><label>Stadt<input id="stadt" placeholder="Alle Städte" autocomplete="off" enterkeyhint="search"></label>
 <div class="chips w" id="staedte" aria-label="Städte zur Auswahl"></div>
 <label>Art<select id="typ"><option value="wohnung">Wohnungen</option><option value="haus">Häuser</option><option value="beide">Beides</option></select></label><label>Höchster Preis €<input id="max" inputmode="numeric" placeholder="Egal"></label>
-<button class="pri w" id="go">Immobilien suchen</button></form></div></header>
-<div class="pad"><p id="status" class="small" role="status"></p><div id="tools" style="margin-top:10px"><h2 id="count" style="margin-bottom:12px"></h2><div class="grid"><label>Im Monat übrig<select id="min"><option value="">Alle zeigen</option><option value="0">Ab 0 €</option><option value="50">Ab 50 €</option><option value="100">Ab 100 €</option><option value="200">Ab 200 €</option><option value="300">Ab 300 €</option><option value="500">Ab 500 €</option></select></label><label>Sortieren<select id="sort"><option value="cf">Cashflow</option><option value="neu">Neueste</option><option value="preis">Preis</option><option value="rendite">Mietrendite</option></select></label></div></div>
+<button class="pri w" id="go">Immobilien suchen</button></form><p id="status" class="small" role="status" style="margin-top:14px"></p><div id="tools" style="margin-top:18px"><h2 id="count" style="margin-bottom:12px"></h2><div class="grid"><label>Im Monat übrig<select id="min"><option value="">Alle zeigen</option><option value="0">Ab 0 €</option><option value="50">Ab 50 €</option><option value="100">Ab 100 €</option><option value="200">Ab 200 €</option><option value="300">Ab 300 €</option><option value="500">Ab 500 €</option></select></label><label>Sortieren<select id="sort"><option value="cf">Cashflow</option><option value="neu">Neueste</option><option value="preis">Preis</option><option value="rendite">Mietrendite</option></select></label></div></div>
 <div id="list"></div><button id="mehr" class="block" style="width:100%" hidden>Weitere laden</button></div></main>
 <main id="v-merk" hidden><div class="pad" style="padding-top:calc(24px + env(safe-area-inset-top))"><h1>Gemerkt</h1><div id="mlist" style="margin-top:12px"></div></div></main>
 <main id="v-set" hidden><div class="pad" style="padding-top:calc(24px + env(safe-area-inset-top))"><h1>Einstellungen</h1>
-<section class="block"><h2>Zugang zu den Angeboten</h2><p class="small" style="margin-top:6px">Die Angebote kommen von Somantic. Dafür brauchst du einen eigenen kostenlosen Schlüssel.</p>
+<section class="block box"><h2>Zugang zu den Angeboten</h2><p class="small" style="margin-top:6px">Die Angebote kommen von Somantic. Dafür brauchst du einen eigenen kostenlosen Schlüssel.</p>
 <ol class="small"><li>Konto anlegen und Schlüssel erstellen: <a href="https://www.somantic.net/developers" target="_blank" rel="noopener">somantic.net/developers</a></li><li>Schlüssel hier einfügen und speichern.</li></ol>
 <form id="kf"><label>Schlüssel<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="som_live_…"></label><button class="pri" style="margin-top:10px">Schlüssel speichern</button></form>
 <p class="small" id="kmsg" role="status" style="margin-top:8px"></p><p class="small" style="margin-top:8px">Er bleibt nur auf diesem Gerät und wird nur an Somantic geschickt.</p></section>
-<section class="block"><h2>Neue Angebote</h2><label style="display:block;margin-top:10px">Beim Öffnen automatisch prüfen<select id="auto"><option value="24">Einmal am Tag</option><option value="6">Alle 6 Stunden</option><option value="1">Jede Stunde</option><option value="0">Nur wenn ich suche</option></select></label>
+<section class="block box"><h2>Neue Angebote</h2><label style="display:block;margin-top:10px">Beim Öffnen automatisch prüfen<select id="auto"><option value="24">Einmal am Tag</option><option value="6">Alle 6 Stunden</option><option value="1">Jede Stunde</option><option value="0">Nur wenn ich suche</option></select></label>
 <p class="small" id="quota" style="margin-top:8px"></p></section>
-<section class="block"><h2>Annahmen für die Rechnung</h2><div class="grid" id="ann" style="margin-top:12px"></div>
+<section class="block box"><h2>Annahmen für die Rechnung</h2><div class="grid" id="ann" style="margin-top:12px"></div>
 <p class="small" style="margin-top:14px">Der Zins ist auf das Marktniveau vom Dezember 2026 für 10 Jahre voreingestellt. Die Steuer ist grob geschätzt. Das ersetzt keine Steuer- oder Finanzberatung.</p></section></div></main>
-<nav aria-label="Bereiche"><button data-v="suche" aria-current="page">Suche</button><button data-v="merk">Gemerkt</button><button data-v="set">Einstellungen</button></nav>
+<nav aria-label="Bereiche"><button data-v="suche" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Suche</button><button data-v="merk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>Gemerkt</button><button data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Einstellungen</button></nav>
 <div id="detail" role="dialog" aria-modal="true" aria-label="Objekt" hidden></div>
 <script src="rechnen.js"></script><script src="app.js"></script></body></html>
