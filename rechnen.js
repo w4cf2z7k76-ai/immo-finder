@@ -10,7 +10,7 @@ function rechne(o,S){
  return{satz,mk,gst,mak,not,san,nk,anz,ek:anz+nk+san,kredit,zi,ti,rate:zi+ti,le,ko,cf,st,netto:cf-st,rendite:m*1200/p,max:f>0?Math.max(0,(m-le-ko)/f):null};
 }
 // Selbst wohnen: E = {ek, netto, warm, quote, nkqm}; ek leer = Anzahlung in Prozent plus Nebenkosten aus eigenem Geld
-const EIGEN=[['ek','Eigenes Geld €',null],['netto','Haushaltsnetto € im Monat',null],['warm','Jetzige Warmmiete € im Monat',null],['quote','Rate höchstens % vom Netto',35],['nkqm','Nebenkosten € je m² im Monat',3]];
+const EIGEN=[['ek','Eigenkapital €',null],['netto','Haushaltsnetto € im Monat',null],['warm','Jetzige Warmmiete € im Monat',null],['quote','Rate höchstens % vom Netto',35],['nkqm','Nebenkosten € je m² im Monat',3]];
 function wohne(o,S,E){
  const p=o.preis,satz=TAX[o.land]??5,mk=o.makler??S.makler,gst=p*satz/100,mak=p*mk/100,not=p*S.notar/100,san=o.sanierung||0,nk=gst+mak+not,ges=p+nk+san;
  const ek=E.ek!=null?Math.min(E.ek,ges):p*S.anz/100+nk+san,kredit=ges-ek,zi=kredit*S.zins/1200,ti=kredit*S.tilgung/1200,rate=zi+ti;
