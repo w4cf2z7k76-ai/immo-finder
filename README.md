@@ -9,3 +9,5 @@ App für den iPhone-Home-Bildschirm: Kaufangebote in Deutschland nach Bundesland
 Dateien: `index.html` (Oberfläche), `app.js` (Suche und Bedienung), `rechnen.js` (Berechnung), `sw.js` (offline öffnen).
 
 `kfw.js` enthält die Förderregeln, `kfw.json` die KfW-Zinsen. Der Ablauf `KfW-Zinsen aktualisieren` prüft die Zinsen täglich beim KfW-Konditionenanzeiger.
+
+Mitteilungen: `scripts/melden.mjs` sucht täglich und schickt eine Push-Nachricht. Schlüssel stehen nur im Secret `IMMO_FINDER`. Die Suche liegt verschlüsselt in einem Issue mit dem Titel „Immo-Suche“.
