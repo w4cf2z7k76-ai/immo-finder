@@ -71,6 +71,8 @@ export async function main() {
   const s = c.s, kennung = crypto.createHash('sha256').update(JSON.stringify(s) + g.a).digest('hex'), geheim = t => crypto.createHmac('sha256', g.a).update(t).digest('base64url').slice(0, 16);
   let alt = {}; try { alt = JSON.parse(fs.readFileSync(STAND, 'utf8')); } catch {}
   const neueSuche = alt.kennung !== kennung, neuesAbo = alt.abo !== geheim(c.abo.endpoint);
+  // Mehrere Startversuche am Tag, aber nur eine Suche
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && !neueSuche && !neuesAbo && Date.now() - alt.zeit < 18 * 36e5) { sichern(alt); return console.log('Heute schon gesucht.'); }
   // „Beides“ kostet zwei Anfragen, deshalb nur jeden zweiten Tag
   if (!neueSuche && s.typ === 'beide' && Date.now() - alt.zeit < 40 * 36e5) { if (neuesAbo) { await senden(c.abo, g, { titel: 'Mitteilungen sind an', text: ort(s) }); sichern({ ...alt, abo: geheim(c.abo.endpoint) }); } return console.log('Heute keine Prüfung nötig.'); }
   let L;

@@ -2,6 +2,7 @@ name: KfW-Zinsen aktualisieren
 on:
   schedule:
     - cron: '43 5 * * *'
+    - cron: '52 12 * * *'
   workflow_dispatch:
   push:
     branches: [main]
