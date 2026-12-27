@@ -86,12 +86,24 @@ export async function main() {
     }
     throw e;
   }
-  const merkmale = n => [geheim('i' + n.immo_id), ...(n.square_meter && n.rooms ? [geheim(['o', n.art, n.zipcode, n.square_meter, n.rooms, n.price].join('|'))] : [])];
-  const gesehen = new Set(neueSuche ? [] : alt.gesehen), neu = [];
-  for (const n of L) { const m = merkmale(n); if (!m.some(x => gesehen.has(x))) neu.push(n); m.forEach(x => gesehen.add(x)); }
+  // Dasselbe Objekt: gleicher Ort, Preis und Zimmerzahl, Fläche fehlt oder weicht bei Häusern höchstens 3 % ab
+  const basis = (n, x) => geheim([x, n.art, n.zipcode, n.rooms, n.price].join('|')), flaeche = (n, f) => basis(n, 'f' + f);
+  const merkmale = n => [geheim('i' + n.immo_id), ...(n.rooms ? [basis(n, 'p'), n.square_meter ? flaeche(n, Math.round(n.square_meter)) : basis(n, 'q')] : [])];
+  const bekannt = n => {
+    if (gesehen.has(geheim('i' + n.immo_id))) return true;
+    if (!n.rooms) return false;
+    if (!n.square_meter) return gesehen.has(basis(n, 'p'));
+    const f = Math.round(n.square_meter), t = n.art === 'haus' ? Math.ceil(f * 0.03) : 0;
+    for (let x = f - t; x <= f + t; x++) if (gesehen.has(flaeche(n, x))) return true;
+    return gesehen.has(basis(n, 'q'));
+  };
+  const gesehen = new Set(neueSuche ? [] : alt.gesehen), neu = [], merken = n => { for (const x of merkmale(n)) { gesehen.delete(x); gesehen.add(x); } };
+  // Zuerst die schon gemeldeten Anzeigen, damit neue mit ihnen verglichen werden
+  const alte = L.filter(n => gesehen.has(geheim('i' + n.immo_id))); alte.forEach(merken);
+  for (const n of L) { if (!bekannt(n)) neu.push(n); merken(n); }
   if (neueSuche || neuesAbo) await senden(c.abo, g, { titel: 'Mitteilungen sind an', text: `${s.typ === 'beide' ? 'Häuser und Wohnungen' : s.typ === 'haus' ? 'Häuser' : 'Wohnungen'} in ${ort(s)}${s.max ? ' bis ' + eur(s.max) : ''}. ${s.typ === 'beide' ? 'Geprüft wird jeden zweiten Tag.' : 'Geprüft wird jeden Tag.'}` });
   if (!neueSuche && neu.length) await senden(c.abo, g, { titel: `${neu.length} ${wort(s, neu.length)} in ${ort(s)}`, text: neu.slice(0, 3).map(n => [eur(n.price), n.square_meter ? `${Math.round(n.square_meter)} m²` : '', n.is_foreclosure ? 'Versteigerung' : ''].filter(Boolean).join(', ')).join('\n') + (neu.length > 3 ? `\nund ${neu.length - 3} weitere` : '') });
-  sichern({ kennung, abo: geheim(c.abo.endpoint), zeit: Date.now(), gesehen: [...gesehen].slice(-4000) });
+  sichern({ kennung, abo: geheim(c.abo.endpoint), zeit: Date.now(), gesehen: [...gesehen].slice(-6000) });
   console.log('Fertig.');
 }
 if (process.argv[1]?.endsWith('melden.mjs')) main().catch(e => { console.log('::error::' + e.message); process.exit(1); });
